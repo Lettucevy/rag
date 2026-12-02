@@ -240,3 +240,4 @@ smart-base/
 | **Full-Text Search vs. Busca Semântica** | Técnica para pesquisar termos dentro de grandes blocos de texto. Enquanto a Trilha B usa motores léxicos (como Elasticsearch), na Trilha C usamos **Busca Vetorial Semântica** via distância de cosseno (`<=>`). | [`src/search.js`](./src/search.js) (`1 - (embedding <=> $1::vector)`). |
 | **MVP (Minimum Viable Product)** | Produto Mínimo Viável: a versão fundamental e funcional do projeto que já entrega e comprova o valor principal de persistência e recuperação de informação. | CLI ([`src/index.js`](./src/index.js)) + Interface Web Demonstrativa ([`src/server.js`](./src/server.js) em `http://localhost:3000`). |
 
+# smart-base
