@@ -435,6 +435,8 @@
       const query = document.getElementById('ragInput').value.trim();
       if (!query) return;
       const btn = document.getElementById('btnSearch');
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
       btn.textContent = '⏳ Consultando pgvector (1536d) + Coprocessador HP-HL...';
 
       try {
@@ -508,9 +510,61 @@
           `).join('')}
         `;
       } catch (e) {
-        alert('Erro na consulta: ' + e.message);
+        document.getElementById('ragResultsArea').innerHTML =
+          `<div class="telemetry-box" style="border-left-color:var(--rose);color:#fda4af;">❌ Erro na consulta: ${e.message}</div>`;
       } finally {
+        btn.disabled = false;
+        btn.style.opacity = '1';
         btn.textContent = '🚀 Consultar PostgreSQL (pgvector 1536d) + Gerar Resposta RAG';
+      }
+    }
+
+    function preencherExemploTicket() {
+      document.getElementById('tkTitulo').value = 'Textura PNG e shader SPIR-V truncados ao ler bytes zero na FFI';
+      document.getElementById('tkDescricao').value = 'Ao carregar um arquivo binário com bytes 0x00 no cabeçalho usando read_file, a leitura interrompe no primeiro NUL. Precisamos ler o buffer binário completo em memória nativa.';
+      document.getElementById('tkCodigo').value = 'ptr raw = mem_alloc(32768);\nint lidos = read_bytes("mesh.glb", raw, 32768);';
+      document.getElementById('tkPrioridade').value = 'ALTA';
+    }
+
+    async function criarNovoChamado() {
+      const titulo = document.getElementById('tkTitulo').value.trim();
+      const descricao = document.getElementById('tkDescricao').value.trim();
+      const trechoCodigoHphl = document.getElementById('tkCodigo').value.trim();
+      const prioridade = document.getElementById('tkPrioridade').value;
+      const out = document.getElementById('ticketCreatedOutput');
+      const btn = document.getElementById('btnCreateTicket');
+
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      btn.textContent = '⏳ Persistindo via Prisma $transaction...';
+
+      try {
+        const res = await fetch('/api/tickets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ titulo, descricao, trechoCodigoHphl, prioridade })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        out.innerHTML = `
+          <div class="rag-box" style="margin-top:14px;">
+            <strong style="color:var(--emerald);">✅ Transação ACID Concluída (${data.modo})</strong>
+            <ul style="font-size:0.85rem;margin-top:6px;padding-left:18px;">
+              <li><strong>Novo Protocolo:</strong> ${data.chamado.protocolo}</li>
+              <li><strong>Triagem HP-HL (${data.hphlProfile.elapsedUs} µs):</strong> [${data.hphlProfile.codigoDiagnostico}] ${data.hphlProfile.categoriaSugerida}</li>
+              <li><strong>Chamado Histórico Vinculado via RAG:</strong> [${data.chamadoSimilar.protocolo}] (${(data.chamadoSimilar.similaridade * 100).toFixed(1)}% similar)</li>
+              <li><strong>Sugestão Anexada:</strong> ${data.chamadoSimilar.resolucao}</li>
+            </ul>
+          </div>
+        `;
+        carregarStatus();
+      } catch (e) {
+        out.innerHTML = `<div class="telemetry-box" style="border-left-color:var(--rose);color:#fda4af;">❌ ${e.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.textContent = '💾 Persistir no PostgreSQL via Prisma $transaction';
       }
     }
 
@@ -562,7 +616,7 @@
     }
 
     carregarStatus();
-    executarBuscaRag();
+    btn.disabled = true();
   </script>
 </body>
 </html>
