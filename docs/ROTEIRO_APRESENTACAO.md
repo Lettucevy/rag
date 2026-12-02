@@ -1,4 +1,4 @@
-# 🎤 Roteiro de Apresentação para a Dupla (5 a 7 Minutos)
+#  Roteiro de Apresentação para a Dupla (5 a 7 Minutos)
 
 **Disciplina:** Banco de Dados e Modelos de Gerenciamento — Prof. Willen Leolatto Carneiro
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 👤 Parte 1 — Integrante 1: Infraestrutura Docker, Modelagem 3FN e Massa de Dados (2,5 min)
+##  Parte 1 — Vitório: Infraestrutura Docker, Modelagem 3FN e Massa de Dados (2,5 min)
 
 1. **Apresentação do Tema (30s):**
    - *"Construímos o **Smart-Base**, o motor de Catálogo de Conhecimento e Helpdesk Técnico da nossa linguagem compilada **HP-HL**, unindo a **Trilha A (Prisma ORM Avançado)** e a **Trilha C (Busca Vetorial e RAG com `pgvector` de 1536 dimensões)**."*
@@ -36,7 +36,7 @@
 
 ---
 
-## 👤 Parte 2 — Integrante 2: Coprocessador HP-HL, Busca Semântica RAG e Transações ACID (3 min)
+##  Parte 2 — Matheus: Coprocessador HP-HL, Busca Semântica RAG e Transações ACID (3 min)
 
 1. **Demonstração na Interface Web (`http://localhost:3000`) ou no Terminal:**
    - Clique no botão **⚡ Rodar Benchmark Nativo HP-HL (x64)** no topo da página `http://localhost:3000` (ou rode `npm run hphl:benchmark`).

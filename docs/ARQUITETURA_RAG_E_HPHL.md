@@ -1,4 +1,4 @@
-# 🧠 Arquitetura de Busca Semântica (RAG), `pgvector` e Coprocessador Nativo HP-HL
+#  Arquitetura de Busca Semântica (RAG), `pgvector` e Coprocessador Nativo HP-HL
 
 **Projeto:** Smart-Base (Catálogo de Conhecimento Corporativo & Helpdesk Semântico HP-HL)  
 **Trilhas Combinadas:** Trilha A (Prisma ORM) + Trilha C (`pgvector` 1536d) + Motor Compilado HP-HL

@@ -1,4 +1,4 @@
-# 📘 Dicionário de Dados e Justificativa de Normalização (1FN, 2FN e 3FN)
+#  Dicionário de Dados e Justificativa de Normalização (1FN, 2FN e 3FN)
 
 **Projeto:** Smart-Base (Catálogo de Conhecimento Corporativo & Helpdesk Semântico HP-HL)  
 **Banco de Dados:** PostgreSQL 16 + Extensão `pgvector`  
